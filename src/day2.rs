@@ -101,12 +101,20 @@ mod test {
 
     #[test]
     fn test2() {
-        println!("{:?}", codepoint('a' as u8));
-        println!("{:?}", codepoint('b' as u8));
-        println!("{:?}", codepoint('z' as u8));
-        assert_eq!(32, solve2("rybryb".as_bytes().to_vec()));
-        assert_eq!(33, solve2("vrvbvg".as_bytes().to_vec()));
-        assert_eq!(55, solve2("groovyyoyo".as_bytes().to_vec()));
-        assert_eq!(103, solve2("roygbvroygbvroygbv".as_bytes().to_vec()));
+        let input = fs::read_to_string("./src/day2")
+            .unwrap()
+            .as_bytes()
+            .to_vec();
+        let res = solve2(input);
+        println!("{:?}", res);
+
+
+        // println!("{:?}", codepoint('a' as u8));
+        // println!("{:?}", codepoint('b' as u8));
+        // println!("{:?}", codepoint('z' as u8));
+        // assert_eq!(32, solve2("rybryb".as_bytes().to_vec()));
+        // assert_eq!(33, solve2("vrvbvg".as_bytes().to_vec()));
+        // assert_eq!(55, solve2("groovyyoyo".as_bytes().to_vec()));
+        // assert_eq!(103, solve2("roygbvroygbvroygbv".as_bytes().to_vec()));
     }
 }

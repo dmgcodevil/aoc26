@@ -57,6 +57,25 @@ fn solve(grid: Vec<Vec<u8>>) -> u32 {
     res
 }
 
+/*
+
+(0,0) (0,1)
+
+(1,0) (1,1)
+
+
+   () (0,1)
+        (1,1)
+   (2,0)
+
+--x----x
+
+*/
+
+
+
+
+
 fn solve2(grid: Vec<Vec<u8>>) -> u32 {
     let mut res: u32 = 0;
     let m = grid.len();
@@ -69,7 +88,28 @@ fn solve2(grid: Vec<Vec<u8>>) -> u32 {
                       if grid[k][l] == '#' as u8 {
                           let y = k - i;
                           let x = l - j;
+                          /*
+
+                        .#...
+                        ....#
+                        .....
+                        #....
+                        ...#.
+
+                          */
+
+
                           if grid[k][l] == '#' as u8 {
+                              if k + x < m && i + x < m && l >= y && j >= y && grid[k + x][l - y] == '#' as u8 && grid[i + x][j - y] == '#' as u8 {
+                                  println!("({:?},{:?}) -> ({:?},{:?})", i, j, k, l);
+                                  println!("(x={:?},y={:?})", x, y);
+                                  println!("c=({:?}, {:?})={:?}", k + x, l - y, grid[k + x][l - y] == '#' as u8);
+                                  println!("d=({:?}, {:?})={:?}", i + x, j - y, grid[i + x][j - y] == '#' as u8);
+                                  res += 1;
+                              }
+
+                              // return 0;
+
 
                           }
 
@@ -80,21 +120,13 @@ fn solve2(grid: Vec<Vec<u8>>) -> u32 {
                 // i, j -> x
                  // i+1, j+1 -> y
 
-                for d in 0..n-j {
-                    if grid[i+d][j+d] == '#' as u8 {
-                        if grid[i+d][j-d] == '#' as u8  {
-                            println!("found 3 points")
-                        }
-                    }
-                }
-
 
 
             }
         }
     }
 
-    0
+    res
 }
 
 #[cfg(test)]
@@ -109,7 +141,13 @@ mod test {
             .map(|line| line.as_bytes().to_vec())
             .collect();
         println!("{:?}", input);
-        let res = solve(input);
-        println!("{:?}", res);
+        let part1 =solve(input.clone());
+        println!("part1={:?}", part1);
+        let part2 = solve2(input);
+        println!("part2={:?}", part2);
+        // println!("part-1= {:?}", solve(input));
+        println!("{:?}", part1 + part2);
     }
+
+
 }
