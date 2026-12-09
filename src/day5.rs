@@ -2,7 +2,7 @@
 mod test {
     use super::*;
     use crate::day5::test::Op::Enter;
-    use std::collections::HashSet;
+    use std::collections::{HashSet, LinkedList};
 
     #[derive(Debug, Copy, Clone)]
     enum Op {
@@ -47,11 +47,11 @@ mod test {
         }
     }
 
-    fn is_zero(buff: &str) -> bool {    
+    fn is_zero(buff: &str) -> bool {
         buff.len() == 1 && buff.parse::<u32>().unwrap() == 0
     }
 
-    fn apply(buff: &str, op: Op) -> String {
+    fn apply(buff: &str, op: &Op) -> String {
         match op {
             Op::Enter { n } => {
                 if is_zero(buff) {
@@ -76,7 +76,7 @@ mod test {
                     res.to_string()
                 }
             }
-            Op::Rn { a, b } => buff.chars().map(|c| if c == a { b } else { c }).collect(),
+            Op::Rn { a, b } => buff.chars().map(|c| if c == *a { *b } else { c }).collect(),
             Op::Oct => {
                 let n: u64 = buff.parse::<u64>().unwrap();
                 format!("{:o}", n)
@@ -92,22 +92,47 @@ mod test {
         }
     }
 
+    fn solve() {
+        let buttons_str = "[*5] [6] [0->9] [/3] [1->9] [bksp] [oct] [*6] [7]";
+        let buttons: Vec<Op> = buttons_str.split(" ").map(|s| parse_op(s)).collect();
+        let mut queue: LinkedList<String> = LinkedList::new();
+        queue.push_back("0".to_string());
+        let mut all: HashSet<String> = HashSet::new();
+        while !queue.is_empty() {
+            let mut size = queue.len();
+            while size > 0 {
+                let x = queue.pop_front().unwrap();
+                for button in &buttons {
+                    let next = apply(&x, button);
+                    if next.len() <= 4 && all.insert(next.clone()) {
+                        queue.push_back(next)
+                    }
+                }
+                size -= 1;
+            }
+        }
+        println!("{:?}", all.len());
+        let res: u64 = all.iter().fold(0, |a, b| a + b.parse::<u64>().unwrap());
+        println!("{:?}", res);
+    }
+
     #[test]
     fn test1() {
         let buttons_str = "[*5] [6] [0->9] [/3] [1->9] [bksp] [oct] [*6] [7]";
+
         // parse_op("[1->9]");
         let buttons: Vec<Op> = buttons_str.split(" ").map(|s| parse_op(s)).collect();
         let mut nums: HashSet<String> = HashSet::new();
         // let mut nums: Vec<String> = Vec::new();
 
         for x in &buttons {
-            let x_buff = apply("0", *x);
+            let x_buff = apply("0", x);
             for y in &buttons {
-                let y_buff = apply(&x_buff, *y);
+                let y_buff = apply(&x_buff, y);
                 nums.insert(y_buff.to_string());
 
                 for z in &buttons {
-                    let z_buff = apply(&y_buff, *z);
+                    let z_buff = apply(&y_buff, z);
                     nums.insert(z_buff.to_string());
                 }
             }
@@ -122,5 +147,10 @@ mod test {
         let res = nums2.iter().fold(0, |a, b| a + b);
         println!("res={:?}", res);
         println!("{:?}", format!("{:o}", 0));
+    }
+
+    #[test]
+    fn test2() {
+        solve();
     }
 }
