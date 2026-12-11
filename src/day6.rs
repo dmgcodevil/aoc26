@@ -62,16 +62,7 @@ mod test {
         centers
     }
 
-    /*
-    -------
-    |__|__|__|__|
-    |__|__|__|__|
-    |__|__|__|__|
-    |__|__|__|__|
-    |__|__|__|__|
-
-    */
-    fn solve(input: Vec<String>) {
+    fn parse_connections(input: Vec<String>) -> HashMap<u32, Vec<u32>> {
         let mut connections: HashMap<u32, Vec<u32>> = HashMap::new();
         for x in &input {
             let conn: Vec<&str> = x.split("-").collect();
@@ -82,7 +73,21 @@ mod test {
                 .collect();
             connections.insert(from.clone(), to.clone());
         }
+        connections
 
+    }
+
+    /*
+    -------
+    |__|__|__|__|
+    |__|__|__|__|
+    |__|__|__|__|
+    |__|__|__|__|
+    |__|__|__|__|
+
+    */
+    fn solve(input: Vec<String>) {
+        let connections = parse_connections(input);
         let mut ignore: HashSet<u32>  = HashSet::new();
 
         let mut proceed = true;
@@ -98,6 +103,21 @@ mod test {
             println!("pealed = {:?}", pealed.len());
             ignore.extend(pealed);
         }
+    }
+
+    fn traverse(u: u32,
+                grid: &HashMap<u32, Vec<u32>>, coords: &mut HashMap<u32, Vec<u32>>) {
+        if coords.contains_key(&u) {
+            return;
+        }
+
+    }
+
+    fn sove2(input: Vec<String>) {
+        let connections = parse_connections(input);
+        // let grid = build_grid(&connections, HashSet::new());
+        
+
     }
 
     #[test]
